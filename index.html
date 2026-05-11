@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Course Development Projects – Siti Nuraeni</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1A3A5C;
+    --navy-light: #2260A8;
+    --accent: #2E86C1;
+    --accent-light: #D6EAF8;
+    --teal: #1A8B74;
+    --teal-light: #D1F2EB;
+    --amber: #D4851A;
+    --amber-light: #FDEBD0;
+    --rose: #B0344A;
+    --rose-light: #FADBD8;
+    --text: #1C2833;
+    --muted: #5D6D7E;
+    --border: #DEE4EA;
+    --bg: #F4F6F9;
+    --card: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 56px 24px 48px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #cfe4f7;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: #7EC8E3; }
+  .hero p {
+    color: #A9C4DC;
+    font-size: 15px;
+    max-width: 560px;
+    margin: 0 auto 28px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span {
+    color: #cfe4f7;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-meta svg { opacity: 0.7; }
+
+  /* ── GRID ── */
+  .section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+  }
+  .section-label {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26,58,92,0.10);
+  }
+
+  .card-thumb {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-thumb-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-thumb-icon svg { width: 32px; height: 32px; }
+  .card-num {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+  }
+  .card-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+
+  /* per-card colors */
+  .c1 .card-thumb { background: linear-gradient(135deg, #1A5276 0%, #2E86C1 100%); }
+  .c2 .card-thumb { background: linear-gradient(135deg, #0E6655 0%, #1A8B74 100%); }
+  .c3 .card-thumb { background: linear-gradient(135deg, #7D3C98 0%, #A569BD 100%); }
+  .c4 .card-thumb { background: linear-gradient(135deg, #B7460A 0%, #E67E22 100%); }
+
+  .card-body {
+    padding: 20px 20px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-category {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .c1 .card-category { color: var(--accent); }
+  .c2 .card-category { color: var(--teal); }
+  .c3 .card-category { color: #7D3C98; }
+  .c4 .card-category { color: var(--amber); }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: 500;
+    background: #EAF2FB;
+    color: #1A5276;
+    border: 1px solid #C5D8EF;
+  }
+  .card-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tool-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .tool-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #27AE60;
+  }
+  .btn-launch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .btn-launch:hover { opacity: 0.88; }
+  .c1 .btn-launch { background: #2260A8; }
+  .c2 .btn-launch { background: #1A8B74; }
+  .c3 .btn-launch { background: #7D3C98; }
+  .c4 .btn-launch { background: #B7460A; }
+  .btn-launch svg { width: 14px; height: 14px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    text-align: center;
+    padding: 28px 20px;
+  }
+  .footer p { color: #7FA8C5; font-size: 13px; }
+  .footer a { color: #7EC8E3; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 480px) {
+    .hero { padding: 40px 16px 36px; }
+    .grid { grid-template-columns: 1fr; }
+    .hero-meta { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-badge">Portfolio</div>
+  <h1>Course Development<br><span>Projects</span></h1>
+  <p>Interactive e-learning modules built with Articulate 360 — combining instructional design principles, gamification, and real-world workplace scenarios.</p>
+  <div class="hero-meta">
+    <span>
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h4"/></svg>
+      4 Courses
+    </span>
+    <span>
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Articulate 360
+    </span>
+    <span>
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Siti Nuraeni, M.Ed., CTP
+    </span>
+  </div>
+</header>
+
+<!-- ── COURSES ── -->
+<main class="section">
+  <p class="section-label">Interactive Modules</p>
+  <h2 class="section-title">Built with Articulate 360</h2>
+  <p class="section-sub">Click "Launch Course" on any card to open the full interactive module</p>
+
+  <div class="grid">
+
+    <!-- Card 1 -->
+    <article class="card c1">
+      <div class="card-thumb">
+        <span class="card-num">01</span>
+        <span class="card-tag">Workplace English</span>
+        <div class="card-thumb-icon">
+          <svg fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-category">Communication Skills</p>
+        <h3 class="card-title">Essential English Skills for Virtual Assistants: Intermediate Level</h3>
+        <p class="card-desc">Practical English communication skills tailored for virtual assistants — covering professional writing, client interaction, and business correspondence at an intermediate level.</p>
+        <div class="card-tags">
+          <span class="pill">Business English</span>
+          <span class="pill">VA Skills</span>
+          <span class="pill">Interactive</span>
+        </div>
+        <div class="card-footer">
+          <div class="tool-badge">
+            <div class="tool-dot"></div>
+            Articulate Rise
+          </div>
+          <a class="btn-launch" href="https://siti-nuraeni.github.io/English-for-VA/" target="_blank" rel="noopener">
+            Launch Course
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="card c2">
+      <div class="card-thumb">
+        <span class="card-num">02</span>
+        <span class="card-tag">Remote Work</span>
+        <div class="card-thumb-icon">
+          <svg fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-category">Productivity</p>
+        <h3 class="card-title">Work From Anywhere Like a Pro</h3>
+        <p class="card-desc">A practical guide to mastering remote work — building effective routines, managing distributed teams, and staying productive from any location worldwide.</p>
+        <div class="card-tags">
+          <span class="pill">Remote Work</span>
+          <span class="pill">Productivity</span>
+          <span class="pill">Scenario-based</span>
+        </div>
+        <div class="card-footer">
+          <div class="tool-badge">
+            <div class="tool-dot"></div>
+            Articulate Rise
+          </div>
+          <a class="btn-launch" href="https://siti-nuraeni.github.io/work-from-anywhere/" target="_blank" rel="noopener">
+            Launch Course
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="card c3">
+      <div class="card-thumb">
+        <span class="card-num">03</span>
+        <span class="card-tag">AI & Technology</span>
+        <div class="card-thumb-icon">
+          <svg fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-category">AI & Digital Skills</p>
+        <h3 class="card-title">Boosting Remote Productivity with AI: Tools, Strategies & Best Practices</h3>
+        <p class="card-desc">Explore how to leverage AI tools to supercharge remote productivity — from smart automation to strategic workflow design and real-world best practices.</p>
+        <div class="card-tags">
+          <span class="pill">AI Tools</span>
+          <span class="pill">Digital Literacy</span>
+          <span class="pill">Gamified</span>
+        </div>
+        <div class="card-footer">
+          <div class="tool-badge">
+            <div class="tool-dot"></div>
+            Articulate Rise
+          </div>
+          <a class="btn-launch" href="https://siti-nuraeni.github.io/boost-AI/" target="_blank" rel="noopener">
+            Launch Course
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="card c4">
+      <div class="card-thumb">
+        <span class="card-num">04</span>
+        <span class="card-tag">Wellness</span>
+        <div class="card-thumb-icon">
+          <svg fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-category">Health & Well-being</p>
+        <h3 class="card-title">Self-Care for Busy Parents: Balance Work, Family & Your Well-Being</h3>
+        <p class="card-desc">A compassionate, research-backed course helping working parents build sustainable self-care habits while navigating the demands of work and family life.</p>
+        <div class="card-tags">
+          <span class="pill">Self-care</span>
+          <span class="pill">Work-life Balance</span>
+          <span class="pill">Reflective</span>
+        </div>
+        <div class="card-footer">
+          <div class="tool-badge">
+            <div class="tool-dot"></div>
+            Articulate Rise
+          </div>
+          <a class="btn-launch" href="https://siti-nuraeni.github.io/my-elearning-course/" target="_blank" rel="noopener">
+            Launch Course
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <p>Designed & developed by <a href="mailto:sitinuraenieny@gmail.com">Siti Nuraeni, M.Ed., CTP</a> &nbsp;·&nbsp; Instructional Designer &amp; E-Learning Developer</p>
+</footer>
+
+</body>
+</html>
